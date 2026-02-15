@@ -44,3 +44,8 @@ track_id INTEGER references track(track_id),
 collection_id INTEGER references collection(collection_id),
 constraint pk_track_collection_id primary key (track_id, collection_id)
 );
+
+alter table track drop column duration;
+
+alter table track add column duration INTEGER not null CONSTRAINT track_max_duration CHECK (duration < 600);
+
