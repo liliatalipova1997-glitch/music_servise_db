@@ -49,3 +49,8 @@ alter table track drop column duration;
 
 alter table track add column duration INTEGER not null CONSTRAINT track_max_duration CHECK (duration < 600);
 
+alter table album rename relese_year to release_year;
+
+alter table collection rename relese_year to release_year;
+
+alter table genre add constraint genre_unique unique (name);
